@@ -7,7 +7,7 @@
 <meta name="description" content="A private, one-minute wellness check for teams and members, with group-level reports only.">
 <meta property="og:title" content="Employers & wellness · VitalKick"><meta property="og:description" content="A private, one-minute wellness check for teams and members, with group-level reports only."><meta property="og:image" content="assets/poster.jpg">
 <link rel="icon" href="assets/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout concept: an instrument panel. Hairline grid ground, mono labels that carry real units, one framed "screen" per page. */
 :root {
@@ -188,7 +188,7 @@ section { padding-block: clamp(64px, 9vw, 120px) }
 </style>
 <nav class="nav" aria-label="Main"><div class="wrap"><a class="brand" href="index.html" aria-label="VitalKick home"></a><ul><li><a href="technology.html">How it works</a></li><li><a href="biomarkers.html">Biomarkers</a></li><li><a href="validation.html">Validation</a></li><li><a href="research.html">For research</a></li><li><a href="contact.html">Contact</a></li></ul><a class="btn primary" href="book.html">Book a call</a></div></nav>
 <header class="sl-hero"><div class="wrap">
-  <a class="crumb" href="index.html">← VITALKICK</a><span class="k-label">Solutions · Employers & wellness</span>
+  <a class="crumb" href="index.html">VitalKick home</a><span class="k-label">Solutions · Employers & wellness</span>
   <h1>A one-minute check <em>people actually repeat.</em></h1><p class="lede">Most wellness programs ask people to fill in forms once a year. VitalKick gives them something more interesting: their own vital signs in a minute, from their own phone, as often as they like, with habits that move the numbers.</p>
   <div class="btns"><a class="btn primary" href="book.html">Book a call</a><a class="btn ghost" href="research.html#contact">Plan a pilot</a></div>
 </div></header>
@@ -211,5 +211,78 @@ section { padding-block: clamp(64px, 9vw, 120px) }
     <div class="bottom"><span>© 2026 VitalKick. All rights reserved.</span><span>VitalKick is a general wellness product. Readings support your own wellness and do not replace care from your clinician.</span></div>
   </div>
 </footer>
+<style>
+/* House style, 2026-12-04. Loaded after every page's own styles so it wins ties.
+   Direction: a clinical reference document for pharma and research buyers. Cool white paper, deep teal ink,
+   IBM Plex for an institutional voice. Labels are sentence case; there is no glowing grid, no mono caps,
+   no italic accent word in headlines, and sections no longer fade up as they scroll in. */
+:root {
+  --ink: #f5f7f7;
+  --panel: #ffffff;
+  --line: #dbe2e4;
+  --text: #0f1d25;
+  --muted: #51626b;
+  --mint: #0b6b63;
+  --mint-ink: #ffffff;
+  --amber: #9a5b00;
+  --coral: #b8402e;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --display: var(--body);
+  --lift: 0 1px 2px rgba(15, 29, 37, .05), 0 10px 28px -16px rgba(15, 29, 37, .18);
+  color-scheme: light;
+}
+body { font-size: 17px; line-height: 1.6 }
+body::before, #hero::before { display: none }
+::selection { background: #cfe5e1; color: var(--text) }
+html { scrollbar-color: #c3cdd0 transparent; caret-color: var(--mint) }
+
+h1, h2, h3 { font-weight: 600; letter-spacing: -.018em }
+h1 { line-height: 1.04 }
+h1 em, h2 em, .page h1 em { font: inherit; font-style: normal; color: inherit; letter-spacing: inherit }
+
+/* labels: sentence case, no tracking */
+.eyebrow, .k-label, .bx-group, .bx-card h4, .facts dt, .sfoot h4, .toc b, .page th, .legal .tablewrap th,
+.chip span, .use .k-label, .crumb, .bx-val small, .screen .cap, .host .tag {
+  font-family: var(--body) !important; text-transform: none !important; letter-spacing: 0 !important;
+}
+.eyebrow, .k-label { font-size: 14px; font-weight: 600; color: var(--mint) }
+.chip span, .bx-group, .bx-val small, .sfoot h4, .toc b { font-size: 13px; font-weight: 600; color: var(--muted) }
+.bx-card h4, .facts dt { font-size: 14px; font-weight: 600; color: var(--text) }
+.crumb { font-size: 14px; font-weight: 500 }
+.step .n, .card .n, .howsteps li > span, .legal article h2 .n, .faq-group > h2 .n, .toc a span {
+  font-family: var(--body); font-weight: 500; letter-spacing: 0; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.mono { letter-spacing: 0 }
+
+/* controls */
+.btn { border-radius: 8px; font-family: var(--body) }
+.btn.primary { box-shadow: 0 1px 2px rgba(11, 107, 99, .25) }
+.btn.primary:hover { filter: none; background: #095a53 }
+.btn.ghost { border-color: #b9c5c8; background: var(--panel) }
+.btn.ghost:hover { border-color: var(--mint); color: var(--mint) }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px }
+
+/* surfaces: white on paper, one soft lifted shadow, smaller radii */
+.card, .use, .group, .qa, .bx-list, .bx-panel, .layers, .shortv { border-radius: 12px; box-shadow: var(--lift) }
+.bx-panel, .qa.open, .shortv { background: var(--panel) }
+.shortv { border-color: var(--line) }
+.shortv li::before { box-shadow: none }
+.qa .pm { border-color: #b9c5c8 }
+.chip { background: #ffffff; box-shadow: var(--lift); border-radius: 10px }
+.chip b small { font-family: var(--body) }
+
+/* the phone stays a dark device; its caption must stay light */
+.screen .cap { color: rgba(255, 255, 255, .82); font-size: 11px }
+.phone { box-shadow: 0 30px 60px -30px rgba(15, 29, 37, .45) }
+
+/* motion: one moment (the biomarker panel switch), not a fade on every section */
+[data-zoom] { opacity: 1 !important; transform: none !important; transition: none !important }
+
+.nav { background: color-mix(in srgb, var(--ink) 88%, transparent) }
+.sfoot { background: #eef2f2 }
+.tel { font-weight: 600 }
+
+</style>
 </body>
 </html>

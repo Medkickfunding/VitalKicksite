@@ -9,7 +9,8 @@ OUT = os.environ.get('VK_OUT', os.path.dirname(SRC))
 ART = os.environ.get('VK_ARTIFACT')
 HOME = os.environ.get('VK_HOME', 'index.body.html')
 css = open(f'{SRC}/common.css').read()
-fonts = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap">'
+house = open(f'{SRC}/house.css').read()  # loaded last so it wins over each page's own styles
+fonts = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">'
 PHONE, PHONE_HREF = '(305) 753-4452', 'tel:+13057534452'
 
 FOOT = f'''<footer class="sfoot">
@@ -30,8 +31,12 @@ NAV = '''<nav class="nav" aria-label="Main"><div class="wrap"><a class="brand" h
 
 def head(title, desc):
     return f'<title>{title}</title>\n<meta name="description" content="{desc}">\n<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="assets/poster.jpg">\n<link rel="icon" href="assets/icon.png">\n{fonts}\n<style>\n{css}\n</style>\n'
+def tidy(body):
+    # house style: no arrow glyphs tacked onto link text, no shouted crumb
+    body = re.sub(r'\s*→\s*</a>', '</a>', body)
+    return body.replace('← VITALKICK', 'VitalKick home')
 def full(title, desc, body):
-    return f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n{head(title, desc)}</head>\n<body>\n{body}\n</body>\n</html>\n'
+    return f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n{head(title, desc)}</head>\n<body>\n{tidy(body)}\n<style>\n{house}\n</style>\n</body>\n</html>\n'
 
 def simple(title, inner):
     return f'{NAV}\n<main class="page"><div class="wrap">{inner}</div></main>\n{FOOT}'
