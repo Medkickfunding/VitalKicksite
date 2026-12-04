@@ -68,3 +68,5 @@ h1 em, h2 em, .page h1 em { font: inherit; font-style: normal; color: inherit; l
 .nav { background: color-mix(in srgb, var(--ink) 88%, transparent) }
 .sfoot { background: #eef2f2 }
 .tel { font-weight: 600 }
+.screen .roi, .screen .oval { stroke: #7fdccb }
+.logobox { box-shadow: var(--lift); border-radius: 12px }
