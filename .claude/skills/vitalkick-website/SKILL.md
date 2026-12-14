@@ -10,8 +10,9 @@ description: How to change, check, preview and publish the VitalKick marketing w
 | Path | What it is |
 | --- | --- |
 | `_source/` | Everything you edit. `build.py` turns it into the pages |
-| `_source/index.body.html` | Home page now live: the original cinematic scroll version |
-| `_source/index.body.calm.html` | Calmer home page waiting for owner approval (branch `calm-home`) |
+| `_source/index.body.html` | Home page now live: the calm version |
+| `_source/index.body.calm.html` | Identical copy of `index.body.html`, left from when the calm version was a draft. Not used by the build |
+| `_source/house.css` | The "clinical light" house style. Loads last, so it wins over `common.css` and page styles |
 | `_source/*.body.html`, `*.inner.html` | Other page bodies. `*.inner.html` pages use the legal layout (contents list, numbered sections) |
 | `_source/faq_data.py` | All FAQ questions; `HOME` picks the six shown on the home page |
 | `_source/solutions_data.py` | The five Solutions pages from one template |
@@ -24,7 +25,7 @@ description: How to change, check, preview and publish the VitalKick marketing w
 ## Every change, in order
 
 1. Edit `_source/`.
-2. Build: `python3 _source/build.py`. To build the calm home page instead: `VK_HOME=index.body.calm.html python3 _source/build.py`.
+2. Build: `python3 _source/build.py`.
 3. Copy check: `python3 tools/check_copy.py`. Must print `0 violation(s)`.
 4. Look at it:
    ```

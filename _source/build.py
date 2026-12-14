@@ -2,7 +2,7 @@ import os, re
 # Builds every page of the site from the files in this folder.
 #   python3 _source/build.py                  -> writes the pages to the repository root (what Vercel serves)
 #   VK_ARTIFACT=/some/dir python3 _source/build.py  -> also writes the claude.ai artifact preview variant there
-# The home page is index.body.html. index.body.calm.html is the calmer redesign waiting for approval.
+# The home page is index.body.html. index.body.calm.html is an identical leftover copy and is not used.
 import shutil
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('VK_OUT', os.path.dirname(SRC))
