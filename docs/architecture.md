@@ -34,11 +34,11 @@ Request and response paths:
 - Booking: the browser calls the two functions with `fetch`. The function authenticates to Google as a service account and returns JSON. Nothing is written to a database owned by this project; the only persisted record of a booking is the Google Calendar event.
 - Fallback: if the Google variables are not set, `book` returns `503 {configured:false}` and the page offers a text-message (`sms:`) link instead (per `DEPLOY.md`; also visible in `research.html` and `thanks.html`).
 
-Build-time flow (offline, not on Vercel): `_source/build.py` combines `_source/*.body.html`, `common.css`, and data files and writes the HTML pages to the repo root; the generated pages are committed.
+Build-time flow (offline, not on Vercel): `_source/build.py` combines `_source/*.body.html`, `common.css`, `house.css`, and data files and writes the HTML pages to the repo root; the generated pages are committed.
 
 ```mermaid
 flowchart LR
-  Src["_source/*.html, common.css,\nfaq_data.py, solutions_data.py"] -->|"python3 _source/build.py"| Pages["root *.html pages (committed)"]
+  Src["_source/*.html, common.css, house.css,\nfaq_data.py, solutions_data.py"] -->|"python3 _source/build.py"| Pages["root *.html pages (committed)"]
   Pages -->|git push main| GH[GitHub] -->|"Vercel Git integration\n(documentation claim)"| Vercel[Vercel deploy]
 ```
 
@@ -48,7 +48,7 @@ flowchart LR
 - **Function runtime:** Serverless Node.js functions (ES modules; `package.json` has `"type": "module"` and `"engines": {"node": ">=20"}`). No `runtime`, `memory`, or `maxDuration` overrides are set, so Vercel defaults apply (**Uncertain** what those are on the account's plan).
 - **Project and domain (documentation claim):** `HANDOFF.md` states the site is served by the Vercel project `vitalkick-website` at `vitalkick.sireenai.com` and `vitalkick-website.vercel.app`, auto-deploying the `main` branch. This cannot be verified from the repo.
 - **Deploy trigger:** Vercel Git integration is described in the docs. There is no GitHub Actions workflow or other CI in this repo (no `.github/` directory).
-- **Config notes:** `vercel.json` sets `cleanUrls`, `Cache-Control: public, max-age=604800` for `/assets/*`, and `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` (camera, microphone, geolocation disabled) for all routes. `.vercelignore` excludes `_source`, `_reel`, `tools`, `.claude`, and several markdown docs from the deployment.
+- **Config notes:** `vercel.json` sets `cleanUrls`, `Cache-Control: public, max-age=604800` for `/assets/*`, and `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` (camera, microphone, geolocation disabled) for all routes. `.vercelignore` excludes `_source`, `_reel`, `tools`, `docs`, `.claude`, and several markdown docs from the deployment.
 - **Superseded:** `HOW-TO-PUBLISH.md` describes GitHub Pages, and says it is superseded by Vercel. It is not the current host.
 - **Not present:** Dockerfile, Railway config, AWS resources, database config, queues, cron.
 
@@ -97,7 +97,7 @@ Databases, caches, object storage, file systems, vector stores: None identified.
 | Visitor input | Booking form on `book.html` (name, phone, email, organisation, topic, note, chosen time) | Booking requests sent to `/api/book` |
 | Google Calendar API v3 | Google | Reads busy times for slot availability and re-checks them before booking |
 | Google OAuth token endpoint | Google (`oauth2.googleapis.com`) | Exchanges a service-account signed JWT for an access token |
-| Google Fonts | Google (`fonts.googleapis.com`, `fonts.gstatic.com`) | Inter, Instrument Serif, and JetBrains Mono, linked from every page |
+| Google Fonts | Google (`fonts.googleapis.com`, `fonts.gstatic.com`) | IBM Plex Sans and IBM Plex Mono, linked from every page |
 | Environment configuration | Vercel env vars (names `GOOGLE_SERVICE_ACCOUNT_KEY`, `GOOGLE_CALENDAR_ID`) | Calendar credentials and target calendar; per `HANDOFF.md` these are not yet connected |
 
 Webhooks received, message queues, other third-party APIs: None identified.

@@ -1,6 +1,6 @@
 # HANDOFF — VitalKick website
 
-Written 2026-10-20 by the Claude session that built this site, for the Claude account taking over. Read this, then `CLAUDE.md` (rules), then `.claude/skills/vitalkick-website/SKILL.md` (how to work).
+Written 2026-10-20 by the Claude session that built this site, for the Claude account taking over. Updated 2026-12-14. Read this, then `CLAUDE.md` (rules), then `.claude/skills/vitalkick-website/SKILL.md` (how to work).
 
 ## Start here
 
@@ -12,13 +12,14 @@ Paste this to the new Claude Code session, with this repository attached:
 
 - **https://vitalkick.sireenai.com** (and https://vitalkick-website.vercel.app), served by the Vercel project `vitalkick-website`, which deploys this repository's `main` branch automatically.
 - 22 pages: home, How it works (`technology`), Biomarkers, Validation, For research (with a cohort builder on simulated data), five Solutions pages, Book a call, Thank you, FAQ, Contact, Privacy policy, Terms of use, Accessibility, and placeholders for About, Careers, Press, Blog and Help.
-- The home page on `main` is the original cinematic version: pinned scroll scenes, the 60-second reel, a three.js skin cross-section, a face-mesh scene, a history timeline and a chrome logo finale. On 2026-10-20 two fixes went live: the biomarker explorer now steps one reading per scroll on desktop, and the history heading no longer runs off the right edge.
+- The home page is the calm version: normal scrolling, a still hero with an example scan card, a "For pharma, CROs and research teams" section, the film only on request. It replaced the original cinematic scroll version on 2026-12-04.
+- Every page uses the "clinical light" house style, also live since 2026-12-04: cool white background, deep teal accent, IBM Plex type. It lives in `_source/house.css`, which loads after each page's own styles. Copy did not change.
+- `docs/architecture.md` describes how the site is hosted, what the booking functions do and where data goes. Keep it current when any of that changes.
 
 ## Waiting on the owner
 
 | Item | State | What is needed |
 | --- | --- | --- |
-| Calm home page | Built on branch `calm-home` (and in `_source/index.body.calm.html`). Normal scrolling, a still hero with an example scan card, a "For pharma, CROs and research teams" section, the film only on request, the chrome logo at about a third of its old size | He asked for "elegant and elite for a pharmaceutical company, less dramatic". He has not said approve yet. On approval: merge `calm-home` into `main` |
 | Domain | vitalkick.com is **not his** (German owner since 2002, united-domains). He chose `vitalkick.sireenai.com` instead, and it works | If he wants a .com: buy one he can own (for example getvitalkick.com) in Vercel, or make an offer on vitalkick.com through a broker with legal advice |
 | Google Calendar booking | Code is built and tested against a mocked Google API. Not connected | His Google account steps in `DEPLOY.md` Step 3, then two Vercel environment variables |
 | Legal pages | Privacy policy, Terms, Accessibility written from the app's decisions | Attorney review before the app launches. Also needs the company's legal name, state, mailing address and an email address; none exist on the site yet |
@@ -40,7 +41,7 @@ Paste this to the new Claude Code session, with this repository attached:
 
 | Thing | Location |
 | --- | --- |
-| This website, source of truth | `Medkickfunding/VitalKicksite` (public). `main` = live, `calm-home` = calm redesign |
+| This website, source of truth | `Medkickfunding/VitalKicksite` (public). `main` = live. `calm-home` and `design/clinical-light` are fully merged into `main` and can be deleted once the owner agrees |
 | Older copy of the website | `Medkickfunding/vitalkick-app` branch `website`, folder `website/`, pull request #1. Kept in sync until 2026-10-20. Decide with the owner whether to close that PR now that this repository is the live source |
 | Another older copy | `med-kick/design-team` branch `vitalkick-website`. Can be deleted once he agrees |
 | The app | `Medkickfunding/vitalkick-app` (private). Its `HANDOFF.md` covers the app |
